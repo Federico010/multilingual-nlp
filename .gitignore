@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+wandb/
+lightning_logs/
+
+# Cultural items: only the test split is versioned; the rest is downloaded or written by the notebooks
+cultural-items/data/*
+!cultural-items/data/dataset/
+cultural-items/data/dataset/*
+!cultural-items/data/dataset/test.csv
+DerfMax_output_model*.csv
+
+# Archaic to modern: checkpoints and TensorBoard logs are written by the notebook
+archaic-to-modern/data/models/
+archaic-to-modern/data/logs/
+archaic-to-modern/output_*/
