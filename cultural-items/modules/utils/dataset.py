@@ -21,6 +21,10 @@ import aiohttp
 from modules import paths
 
 
+# Wikimedia rejects requests without a descriptive User-Agent (https://meta.wikimedia.org/wiki/User-Agent_policy)
+HEADERS: dict[str, str] = {'User-Agent': 'mnlp-cultural-items/1.0 (https://github.com/Federico010/multilingual-nlp)'}
+
+
 def get_split_paths(split: Literal['train', 'validation', 'test']) -> tuple[str|Path, Path]:
     """
     Function to get the paths (or URI) of the original and updated datasets.
@@ -82,7 +86,7 @@ class PageHandler:
         }
 
         # Parse the response
-        async with aiohttp.ClientSession() as session:
+        async with aiohttp.ClientSession(headers = HEADERS) as session:
             async with session.get(url, params=params) as response:
                 response.raise_for_status()
                 data: dict[str, Any] = await response.json()
