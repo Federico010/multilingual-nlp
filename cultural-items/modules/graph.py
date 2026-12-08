@@ -140,18 +140,22 @@ class SimilarityGraph:
 
         # Take a list of suffixes
         suffixes: set[str] = set()
-        for node in self._nodes:
+        for node in sorted(self._nodes):
             node_suffixes: set[str] = set()
             for col in df.columns:
                 if col.startswith(node):
                     node_suffixes.add(col[len(node):])
             suffixes = suffixes.intersection(node_suffixes) if suffixes else node_suffixes
 
+        # A set of strings iterates in an order that changes with every Python process (hash randomisation):
+        # sort it, or a model loaded in a new session would receive its node features in a different order
+        ordered_suffixes: list[str] = sorted(suffixes)
+
         # Create the graphs
         for _, row in df.iterrows():
             graph: nx.Graph = nx.Graph()
             for node in self._nodes:
-                graph.add_node(node, x_graph = torch.tensor([row[node + suffix] for suffix in suffixes], dtype = torch.float32))
+                graph.add_node(node, x_graph = torch.tensor([row[node + suffix] for suffix in ordered_suffixes], dtype = torch.float32))
             graph.add_edges_from(self._edges)
             graphs.append(graph)
         
