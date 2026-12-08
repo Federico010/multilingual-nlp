@@ -62,7 +62,7 @@ async def _get_sitelinks(entity_ids: Sequence[str], batch_size: int = 50) -> dic
         await make_request()
 
     # Fetch the sitelinks in batches
-    async with aiohttp.ClientSession() as session:
+    async with aiohttp.ClientSession(headers = dataset_utils.HEADERS) as session:
         await async_tqdm.gather(
             *(fetch_batch(entity_ids[i:i + batch_size], session) for i in range(0, len(entity_ids), batch_size)),
             desc = "Fetching sitelinks",
@@ -251,7 +251,7 @@ async def _get_common_pages_features(sitelinks: dict[str, dict[str, dict[str, An
             queue.task_done()
 
     # Process the requests
-    async with aiohttp.ClientSession() as session:
+    async with aiohttp.ClientSession(headers = dataset_utils.HEADERS) as session:
 
         # Starting requests
         for page, titles_to_ids in page_to_title_to_id.items():
@@ -281,7 +281,13 @@ def extract_dataset(split: Literal['train', 'validation', 'test'], force_reload:
 
     # Check if the updated dataset already exists
     if not force_reload and output_file.is_file():
-        return pd.read_parquet(output_file)
+        df_cached: pd.DataFrame = pd.read_parquet(output_file)
+
+        # The other splits need the common pages of the training set, also when it comes from the cache
+        if split == 'train' and not _CommonPages.top_pages:
+            _CommonPages.top_pages = tuple(col.removesuffix('_length') for col in df_cached.columns if col.endswith('wiki_length'))
+
+        return df_cached
 
     # Load the dataset
     df: pd.DataFrame = pd.read_csv(original_file)
