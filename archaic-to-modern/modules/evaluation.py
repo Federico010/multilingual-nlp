@@ -97,10 +97,10 @@ def prometheus_eval(original_sentences: list[str], translations: list[str], batc
     return scores
 
 
-# Configure the Gemini API
-api_token: str = 'placeholder'  # Replace with your actual API token
-if api_token == 'placeholder':
-    warning("Using placeholder API token for Gemini. Set the actual token if you want to use the model.")
+# Configure the Gemini API: the key is read from the environment, never written in the code
+api_token: str|None = os.environ.get('GEMINI_API_KEY')
+if not api_token:
+    warning("GEMINI_API_KEY is not set: the Gemini judge will not work. Export it to use the model.")
 
 os.environ['GOOGLE_API_USE_CLIENT_CERTIFICATE'] = 'false'
 genai.configure(api_key = api_token)     # type: ignore
