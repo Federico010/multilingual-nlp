@@ -1,0 +1,287 @@
+{
+ "Q177": {
+  "sitelinks": 168,
+  "pages": {
+   "itwiki": {
+    "length": 58002,
+    "images_count": 27,
+    "templates_count": 121,
+    "categories_count": 14,
+    "iwlinks_count": 8,
+    "langlinks_count": 148,
+    "redirects_count": 9
+   },
+   "dewiki": {
+    "length": 32443,
+    "images_count": 20,
+    "templates_count": 46,
+    "categories_count": 4,
+    "iwlinks_count": 2,
+    "langlinks_count": 148,
+    "redirects_count": 9
+   },
+   "ruwiki": {
+    "length": 51298,
+    "images_count": 37,
+    "templates_count": 104,
+    "categories_count": 12,
+    "iwlinks_count": 22,
+    "langlinks_count": 148,
+    "redirects_count": 4
+   },
+   "enwiki": {
+    "length": 68765,
+    "images_count": 46,
+    "templates_count": 213,
+    "categories_count": 40,
+    "iwlinks_count": 10,
+    "langlinks_count": 148,
+    "redirects_count": 31
+   },
+   "frwiki": {
+    "length": 32998,
+    "images_count": 34,
+    "templates_count": 154,
+    "categories_count": 27,
+    "iwlinks_count": 51,
+    "langlinks_count": 148,
+    "redirects_count": 3
+   },
+   "jawiki": {
+    "length": 48393,
+    "images_count": 22,
+    "templates_count": 122,
+    "categories_count": 18,
+    "iwlinks_count": 20,
+    "langlinks_count": 148,
+    "redirects_count": 9
+   },
+   "eswiki": {
+    "length": 40354,
+    "images_count": 17,
+    "templates_count": 38,
+    "categories_count": 13,
+    "iwlinks_count": 6,
+    "langlinks_count": 148,
+    "redirects_count": 3
+   },
+   "ptwiki": {
+    "length": 22710,
+    "images_count": 11,
+    "templates_count": 92,
+    "categories_count": 5,
+    "iwlinks_count": 5,
+    "langlinks_count": 148,
+    "redirects_count": 4
+   },
+   "arwiki": {
+    "length": 67147,
+    "images_count": 38,
+    "templates_count": 158,
+    "categories_count": 38,
+    "iwlinks_count": 46,
+    "langlinks_count": 148,
+    "redirects_count": 5
+   },
+   "nlwiki": {
+    "length": 15066,
+    "images_count": 8,
+    "templates_count": 20,
+    "categories_count": 3,
+    "iwlinks_count": 4,
+    "langlinks_count": 148,
+    "redirects_count": 1
+   }
+  }
+ },
+ "Q1034806": {
+  "sitelinks": 30,
+  "pages": {
+   "itwiki": {
+    "length": 10359,
+    "images_count": 9,
+    "templates_count": 42,
+    "categories_count": 11,
+    "iwlinks_count": 4,
+    "langlinks_count": 24,
+    "redirects_count": 2
+   },
+   "dewiki": {
+    "length": 2066,
+    "images_count": 2,
+    "templates_count": 5,
+    "categories_count": 3,
+    "iwlinks_count": 0,
+    "langlinks_count": 24,
+    "redirects_count": 0
+   },
+   "ruwiki": {
+    "length": 6892,
+    "images_count": 4,
+    "templates_count": 55,
+    "categories_count": 5,
+    "iwlinks_count": 2,
+    "langlinks_count": 24,
+    "redirects_count": 0
+   },
+   "enwiki": {
+    "length": 4065,
+    "images_count": 6,
+    "templates_count": 100,
+    "categories_count": 10,
+    "iwlinks_count": 4,
+    "langlinks_count": 24,
+    "redirects_count": 1
+   },
+   "frwiki": {
+    "length": 3884,
+    "images_count": 6,
+    "templates_count": 83,
+    "categories_count": 13,
+    "iwlinks_count": 2,
+    "langlinks_count": 24,
+    "redirects_count": 1
+   },
+   "jawiki": {
+    "length": 4395,
+    "images_count": 6,
+    "templates_count": 72,
+    "categories_count": 6,
+    "iwlinks_count": 21,
+    "langlinks_count": 24,
+    "redirects_count": 0
+   },
+   "eswiki": {
+    "length": 1984,
+    "images_count": 4,
+    "templates_count": 11,
+    "categories_count": 5,
+    "iwlinks_count": 1,
+    "langlinks_count": 24,
+    "redirects_count": 0
+   },
+   "ptwiki": {
+    "length": 1600,
+    "images_count": 0,
+    "templates_count": 19,
+    "categories_count": 2,
+    "iwlinks_count": 1,
+    "langlinks_count": 24,
+    "redirects_count": 1
+   },
+   "arwiki": {
+    "length": 5763,
+    "images_count": 11,
+    "templates_count": 79,
+    "categories_count": 28,
+    "iwlinks_count": 2,
+    "langlinks_count": 24,
+    "redirects_count": 0
+   },
+   "nlwiki": {
+    "length": 715,
+    "images_count": 2,
+    "templates_count": 9,
+    "categories_count": 2,
+    "iwlinks_count": 1,
+    "langlinks_count": 24,
+    "redirects_count": 0
+   }
+  }
+ },
+ "Q10998": {
+  "sitelinks": 202,
+  "pages": {
+   "itwiki": {
+    "length": 43868,
+    "images_count": 32,
+    "templates_count": 105,
+    "categories_count": 20,
+    "iwlinks_count": 4,
+    "langlinks_count": 190,
+    "redirects_count": 4
+   },
+   "dewiki": {
+    "length": 92089,
+    "images_count": 67,
+    "templates_count": 97,
+    "categories_count": 6,
+    "iwlinks_count": 10,
+    "langlinks_count": 191,
+    "redirects_count": 21
+   },
+   "ruwiki": {
+    "length": 108492,
+    "images_count": 58,
+    "templates_count": 214,
+    "categories_count": 28,
+    "iwlinks_count": 10,
+    "langlinks_count": 190,
+    "redirects_count": 3
+   },
+   "enwiki": {
+    "length": 93362,
+    "images_count": 47,
+    "templates_count": 295,
+    "categories_count": 30,
+    "iwlinks_count": 8,
+    "langlinks_count": 191,
+    "redirects_count": 119
+   },
+   "frwiki": {
+    "length": 221650,
+    "images_count": 104,
+    "templates_count": 306,
+    "categories_count": 90,
+    "iwlinks_count": 11,
+    "langlinks_count": 190,
+    "redirects_count": 3
+   },
+   "jawiki": {
+    "length": 112491,
+    "images_count": 61,
+    "templates_count": 240,
+    "categories_count": 13,
+    "iwlinks_count": 55,
+    "langlinks_count": 191,
+    "redirects_count": 26
+   },
+   "eswiki": {
+    "length": 135665,
+    "images_count": 60,
+    "templates_count": 95,
+    "categories_count": 25,
+    "iwlinks_count": 6,
+    "langlinks_count": 190,
+    "redirects_count": 363
+   },
+   "ptwiki": {
+    "length": 77075,
+    "images_count": 56,
+    "templates_count": 123,
+    "categories_count": 16,
+    "iwlinks_count": 23,
+    "langlinks_count": 191,
+    "redirects_count": 10
+   },
+   "arwiki": {
+    "length": 30334,
+    "images_count": 18,
+    "templates_count": 161,
+    "categories_count": 36,
+    "iwlinks_count": 13,
+    "langlinks_count": 190,
+    "redirects_count": 7
+   },
+   "nlwiki": {
+    "length": 43466,
+    "images_count": 87,
+    "templates_count": 112,
+    "categories_count": 8,
+    "iwlinks_count": 7,
+    "langlinks_count": 190,
+    "redirects_count": 8
+   }
+  }
+ }
+}

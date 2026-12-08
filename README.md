@@ -1,10 +1,10 @@
 # Multilingual NLP: cultural items and archaic Italian
 
 <p align="center">
-  <img src="docs/media/archaic_to_modern.gif" width="760" alt="Two archaic Italian sentences and their modern versions by opus-mt, a fine-tuned M2M100 and Minerva-7B, with the human score of each"/>
+  <img src="docs/media/cultural_graphs.gif" width="820" alt="Pizza, caponata and potato as graphs of 10 Wikipedia editions filling in node by node, then labelled representative, exclusive and agnostic"/>
 </p>
 
-<p align="center"><sub>Real outputs on two test sentences. opus-mt reads <i>pistola</i> (epistle) as a pistol, <i>allumina</i> (illuminates) as aluminium, and loses <i>in nave per andare oltramare</i> (by ship, overseas). Scores are human judgements, 1 to 5.</sub></p>
+<p align="center"><sub>How cultural is an item? Pizza has long articles in 168 Wikipedia editions, caponata exists in 30 and is longest in Italian, potato is everywhere. The graph model reads exactly this: one node per edition, real data fetched by the repository's own code.</sub></p>
 
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
@@ -32,13 +32,10 @@ We trained two very different models:
 - **Graph neural network, without a language model.** We query Wikidata and Wikipedia and describe how the item is covered in the 10 most common editions: article length, images, templates, categories, links and redirects. **Each item becomes a graph** with one node per edition. Edges join the editions whose articles tend to exist together (IoU of their presence over the training set, plus a maximum spanning tree so the graph stays connected). A GIN network (Xu et al., 2019) with DeeperGCN-style residual blocks (Li et al., 2020) reads the graph. A small MLP handles the global features (type, subcategory, number of sitelinks), and the two are merged before the classifier. Hyperparameters were tuned with Optuna.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/wiki_graphs_dark.png">
-    <img src="docs/media/wiki_graphs_light.png" width="820" alt="Graph of 10 Wikipedia editions for Bob Dylan, all present and large, and for Glück auf, present only in English and German"/>
-  </picture>
+  <img src="docs/media/graphnet.png" width="340" alt="GraphNet: fully connected block for the global features, GINConv and global mean pooling for the graph, merged by a fully connected block"/>
 </p>
 
-<p align="center"><sub>Two test items as the graph model sees them. A global figure is covered at length in every edition; a German miners' greeting exists only in English and German.</sub></p>
+<p align="center"><sub>GraphNet, from our presentation: global features through a fully connected block, the edition graph through GIN layers and mean pooling, then merged.</sub></p>
 
 **Results** on the validation set (300 items), computed from the confusion matrices of the report:
 
@@ -52,6 +49,12 @@ We trained two very different models:
 - The report gave 74.4 % for the GNN: that is the class-balanced accuracy logged by `torchmetrics`. Plain accuracy from the same confusion matrix is 75.3 %.
 
 ## 📜 2. Archaic to modern Italian
+
+<p align="center">
+  <img src="docs/media/archaic_to_modern.gif" width="720" alt="Two archaic Italian sentences and their modern versions by opus-mt, a fine-tuned M2M100 and Minerva-7B, with the human score of each"/>
+</p>
+
+<p align="center"><sub>Real outputs on two test sentences. opus-mt reads <i>pistola</i> (epistle) as a pistol and <i>allumina</i> (illuminates) as aluminium. Scores are human judgements, 1 to 5.</sub></p>
 
 The texts come from the 13th and 14th centuries: *"Et se l'occhio è nobile membro del corpo dell'uomo, dunque la salutazione è nobile parte della pistola…"*. Translating them needs more than word substitution: syntax, meaning and style all shift.
 
@@ -167,7 +170,7 @@ This repository is a curated copy of our two homework repositories. The history 
 ## 🙏 Credits
 
 - **Federico Urbini**, **Valerio Massimo Carioti**.
-- Multilingual Natural Language Processing course, Sapienza University of Rome. Homework datasets provided by the course.
+- Multilingual Natural Language Processing course (Prof. Roberto Navigli), Sapienza University of Rome. Homework datasets provided by the course.
 - References:
   - Xu et al., *How Powerful Are Graph Neural Networks?*, 2019;
   - Li et al., *DeeperGCN: All You Need to Train Deeper GCNs*, 2020;
