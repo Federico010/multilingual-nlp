@@ -45,6 +45,9 @@ def compute_metrics(eval_preds: EvalPrediction, tokenizer: PreTrainedTokenizerBa
 
     if not seq2seq:
         preds = np.argmax(preds, axis = -1) # from logits to predicted token IDs
+        # In a causal LM the logits at position t predict token t + 1: align them with the labels
+        preds, labels = preds[:, :-1], labels[:, 1:]
+        preds = np.where(labels != tokenizer.pad_token_id, preds, tokenizer.pad_token_id)   # score only the answer
     decoded_preds: list[str] = [pred.strip() for pred in tokenizer.batch_decode(preds, skip_special_tokens = True)]
     decoded_labels: list[str] = [label.strip() for label in tokenizer.batch_decode(labels, skip_special_tokens = True)]
 
@@ -60,6 +63,38 @@ def compute_metrics(eval_preds: EvalPrediction, tokenizer: PreTrainedTokenizerBa
         'rougeL': rouge,
         'bert_f1': bert_f1.mean().item()
     }
+
+
+def causal_lm_examples(tokenizer: PreTrainedTokenizerBase, prompts: list[str], answers: list[str], max_length: int = 384) -> Dataset:
+    """
+    Build training examples for a causal language model: the answer follows the prompt in the same sequence,
+    and only the answer tokens are scored (the prompt positions get the label -100).
+
+    Args:
+        tokenizer: tokenizer of the model.
+        prompts: chat prompts, already formatted with the chat template.
+        answers: expected answers, one per prompt.
+        max_length: length of every example; prompt and answer must fit, otherwise an error is raised.
+    """
+
+    input_ids: list[list[int]] = []
+    attention_mask: list[list[int]] = []
+    labels: list[list[int]] = []
+    pad: int = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id    # type: ignore
+
+    for prompt, answer in zip(prompts, answers, strict = True):
+        prompt_ids: list[int] = tokenizer(prompt, add_special_tokens = False)['input_ids']    # type: ignore
+        answer_ids: list[int] = tokenizer(answer, add_special_tokens = False)['input_ids'] + [tokenizer.eos_token_id]    # type: ignore
+        ids: list[int] = prompt_ids + answer_ids
+        if len(ids) > max_length:
+            raise ValueError(f"Example of {len(ids)} tokens does not fit in max_length = {max_length}")
+
+        n_pad: int = max_length - len(ids)
+        input_ids.append(ids + [pad] * n_pad)
+        attention_mask.append([1] * len(ids) + [0] * n_pad)
+        labels.append([-100] * len(prompt_ids) + answer_ids + [-100] * n_pad)
+
+    return Dataset.from_dict({'input_ids': input_ids, 'attention_mask': attention_mask, 'labels': labels})
 
 
 def fine_tune_seq2seq(model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase, train_set: Dataset, val_set: Dataset, model_name: str = 'finetuned') -> None:
